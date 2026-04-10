@@ -509,7 +509,7 @@
 
   /* ─── CONSTRUIR LINK WHATSAPP DINÁMICAMENTE ─── */
   function buildWALink(name) {
-    var num = getNum();
+    var num = getNum(+5493795571088);
     var msg = CFG.msgs[CFG.activeMsg];
     if (name && name.trim()) msg += " " + name.trim() + ". Cuándo podemos hablar?";
     else msg += " [nombre]. Cuándo podemos hablar?";
@@ -575,17 +575,11 @@
      descomentar la que querés usar:
   ────────────────────────────────────────── */
 
-  // Versión de título 2:
-  // document.getElementById('headline').innerHTML = '<span class="headline-gold">Beneficio</span><span class="headline-white"> Especial Disponible</span>';
-
   // Versión de título 3:
   // document.getElementById('headline').innerHTML = '<span class="headline-gold">Atención</span><span class="headline-white"> Personalizada 24 hs</span>';
 
   // Versión de botón 2:
   // document.getElementById('btnText').textContent = 'Contactar ahora';
-
-  // Versión de botón 3:
-  // document.getElementById('btnText').textContent = 'Recibir información';
 
   // Versión de subline alternativa:
   // document.getElementById('subline').innerHTML = 'Información clara, acceso inmediato.<br>Te respondemos en minutos.';
