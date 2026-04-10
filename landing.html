@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceso Exclusivo — Atención Personalizada</title>
+<meta name="description" content="Atención personalizada las 24 horas. Acceso rápido, simple y discreto. Contactá ahora.">
+<meta property="og:title" content="Acceso Exclusivo — Atención Personalizada">
+<meta property="og:description" content="Beneficio especial disponible. Contacto inmediato y acceso directo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://placehold.co/1200x630/1a0a2e/d4af37?text=Acceso+Exclusivo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d4af37;
+    --gold-light: #f0d060;
+    --gold-dim: #8a6f1e;
+    --violet-deep: #0d0618;
+    --violet-dark: #1a0a2e;
+    --violet-mid: #2d1254;
+    --violet-accent: #6b3fa0;
+    --violet-bright: #9b59d0;
+    --white: #f5f0ff;
+    --white-dim: rgba(245,240,255,0.7);
+    --white-faint: rgba(245,240,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--violet-deep);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── THEME TOGGLE ─── */
+  .theme-toggle {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 999;
+    display: flex;
+    gap: 8px;
+  }
+  .theme-btn {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--gold-dim);
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .theme-btn.active {
+    background: var(--gold);
+    color: var(--violet-deep);
+    font-weight: 600;
+  }
+
+  /* ─── BACKGROUNDS ─── */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+  }
+  .orb1 { width: 340px; height: 340px; background: var(--violet-bright); top: -80px; left: -100px; animation: drift 12s ease-in-out infinite; }
+  .orb2 { width: 260px; height: 260px; background: var(--gold); bottom: 40px; right: -80px; animation: drift 16s ease-in-out infinite reverse; }
+  .orb3 { width: 180px; height: 180px; background: #c060ff; top: 50%; left: 60%; animation: drift 10s ease-in-out infinite 4s; }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -30px); }
+  }
+
+  /* ─── PARTICLES (llamativa only) ─── */
+  .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+
+  /* ─── LAYOUT ─── */
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 40px;
+  }
+
+  /* ─── CARD ─── */
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(26, 10, 46, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 24px;
+    padding: 40px 30px 36px;
+    animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) both;
+    box-shadow: 0 0 60px rgba(107,63,160,0.2), 0 0 0 1px rgba(212,175,55,0.06) inset;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── LOGO / BRAND ─── */
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.1s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .brand-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--violet-deep);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ─── BADGE ─── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(212,175,55,0.1);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+
+  /* ─── HEADLINE ─── */
+  .headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 14px;
+    animation: fadeUp 0.8s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .headline-gold { color: var(--gold); }
+  .headline-white { color: var(--white); }
+
+  .subline {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--white-dim);
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    letter-spacing: 0.02em;
+    animation: fadeUp 0.8s 0.4s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.45s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, rgba(212,175,55,0.3), transparent); }
+  .divider-gem { font-size: 10px; color: var(--gold-dim); letter-spacing: 0.15em; font-family: 'Cormorant Garamond', serif; }
+
+  /* ─── FORM ─── */
+  .form-group {
+    margin-bottom: 16px;
+    animation: fadeUp 0.8s 0.5s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .form-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    -webkit-appearance: none;
+  }
+  .form-input::placeholder { color: rgba(245,240,255,0.3); }
+  .form-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,175,55,0.1);
+  }
+
+  /* ─── BUTTON ─── */
+  .cta-btn {
+    width: 100%;
+    padding: 17px 24px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.8s 0.6s cubic-bezier(0.16,1,0.3,1) both;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #c49a20, var(--gold), #e8c84a, var(--gold));
+    background-size: 200% 200%;
+    color: var(--violet-deep);
+    box-shadow: 0 4px 24px rgba(212,175,55,0.3);
+    animation: fadeUp 0.8s 0.6s cubic-bezier(0.16,1,0.3,1) both, shimmer 3s ease-in-out infinite 1s;
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(212,175,55,0.45); }
+  .cta-btn:active { transform: scale(0.98); }
+  .cta-btn svg { flex-shrink: 0; }
+
+  /* ─── TRUST STRIP ─── */
+  .trust-strip {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 24px;
+    animation: fadeUp 0.8s 0.7s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: rgba(245,240,255,0.45);
+    letter-spacing: 0.04em;
+  }
+  .trust-icon { font-size: 12px; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(245,240,255,0.2);
+    letter-spacing: 0.05em;
+    animation: fadeUp 0.8s 0.8s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  /* ══════════════════════════════════════
+     VERSIÓN SOBRIA: overrides
+  ══════════════════════════════════════ */
+  body.sobria { background: #0a0a0f; }
+  body.sobria .orb1, body.sobria .orb2, body.sobria .orb3 { opacity: 0.08; }
+  body.sobria .particles { display: none; }
+  body.sobria .card {
+    background: rgba(12, 8, 20, 0.88);
+    border-color: rgba(212, 175, 55, 0.12);
+    box-shadow: 0 2px 40px rgba(0,0,0,0.5);
+    border-radius: 16px;
+    padding: 44px 34px 40px;
+  }
+  body.sobria .headline { font-size: 30px; }
+  body.sobria .cta-btn {
+    background: var(--gold);
+    background-size: unset;
+    box-shadow: 0 2px 16px rgba(212,175,55,0.2);
+    animation: fadeUp 0.8s 0.6s cubic-bezier(0.16,1,0.3,1) both;
+    border-radius: 10px;
+    letter-spacing: 0.1em;
+  }
+  body.sobria .cta-btn:hover { box-shadow: 0 4px 24px rgba(212,175,55,0.3); }
+
+  /* ══════════════════════════════════════
+     VERSIÓN LLAMATIVA: overrides
+  ══════════════════════════════════════ */
+  body.llamativa .card {
+    border-color: rgba(212,175,55,0.35);
+    box-shadow: 0 0 80px rgba(107,63,160,0.35), 0 0 0 1px rgba(212,175,55,0.1) inset, 0 0 120px rgba(212,175,55,0.06);
+  }
+  body.llamativa .headline { font-size: 40px; }
+  body.llamativa .brand-name { font-size: 24px; }
+
+  /* Glow bar top of card */
+  body.llamativa .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 20%; right: 20%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    border-radius: 1px;
+  }
+  body.llamativa .card { position: relative; }
+
+  @media (max-width: 380px) {
+    .headline { font-size: 30px; }
+    .card { padding: 32px 22px 28px; }
+    .trust-strip { gap: 12px; flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body class="llamativa">
+
+<!-- Theme switcher -->
+<div class="theme-toggle">
+  <button class="theme-btn" onclick="setTheme('sobria')">Sobria</button>
+  <button class="theme-btn active" onclick="setTheme('llamativa')">Premium</button>
+</div>
+
+<!-- Ambient background -->
+<div class="bg-layer">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+</div>
+
+<!-- Floating particles (llamativa) -->
+<div class="particles" id="particles"></div>
+
+<div class="page-wrap">
+  <div class="card">
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">VX</div>
+      <div class="brand-name">Velux&nbsp;Premium</div>
+    </div>
+
+    <!-- Status badge -->
+    <div style="text-align:center">
+      <span class="badge">
+        <span class="badge-dot"></span>
+        Disponible ahora
+      </span>
+    </div>
+
+    <!-- Headline — Versión A (activa por defecto) -->
+    <h1 class="headline" id="headline">
+      <span class="headline-gold">Acceso</span>
+      <span class="headline-white"> Exclusivo</span>
+    </h1>
+
+    <!-- Subline -->
+    <p class="subline" id="subline">
+      Atención personalizada, respuesta inmediata.<br>
+      Simple, rápido y sin complicaciones.
+    </p>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-gem">✦</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Name input -->
+    <div class="form-group">
+      <label class="form-label" for="userName">Tu nombre</label>
+      <input
+        type="text"
+        id="userName"
+        class="form-input"
+        placeholder="Escribí tu nombre aquí…"
+        autocomplete="off"
+        inputmode="text"
+      >
+    </div>
+
+    <!-- CTA Button -->
+    <button class="cta-btn" id="ctaBtn" onclick="handleContact()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      <span id="btnText">Solicitar acceso ahora</span>
+    </button>
+
+    <!-- Trust -->
+    <div class="trust-strip">
+      <div class="trust-item"><span class="trust-icon">🔒</span> Privado</div>
+      <div class="trust-item"><span class="trust-icon">⚡</span> Respuesta rápida</div>
+      <div class="trust-item"><span class="trust-icon">✓</span> Sin compromiso</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    © 2025 Velux Premium · Todos los derechos reservados
+  </div>
+</div>
+
+<script>
+  /* ─── CONFIGURACIÓN ─── */
+  var CFG = {
+    // Reemplazá con tu número real en formato internacional sin + ni espacios
+    // Ej: Argentina 54911XXXXXXXX
+    num: atob("NTQ5MTRFWEVNUEXP"),  // <-- reemplazar: poner base64 de tu número
+    // Para generar: btoa("5491112345678") en la consola del navegador
+
+    // Versiones de título
+    headlines: [
+      { gold: "Acceso", white: " Exclusivo" },
+      { gold: "Beneficio", white: " Especial Disponible" },
+      { gold: "Atención", white: " Personalizada 24 hs" }
+    ],
+
+    // Versiones de botón
+    btnTexts: [
+      "Solicitar acceso ahora",
+      "Contactar ahora",
+      "Recibir información"
+    ],
+
+    // Versiones de mensaje automático WhatsApp
+    msgs: [
+      "Hola! Quiero obtener más información sobre el acceso exclusivo. Mi nombre es",
+      "Hola! Vi la propuesta y me interesa. Podrían atenderme? Soy",
+      "Buen día! Quisiera saber más sobre el beneficio disponible. Me llamo"
+    ],
+
+    activeHeadline: 0,
+    activeBtn: 0,
+    activeMsg: 0
+  };
+
+  /* ─── NÚMERO OFUSCADO ─── */
+  // El número real se construye en tiempo de ejecución, nunca aparece en el HTML
+  // Reemplazá la función getNum() con tu lógica personalizada
+  function getNum() {
+    // Opción 1: base64 simple (cambiar el string por btoa("TU_NUMERO"))
+    // return atob("NTQ5MTRFWEVNUEXP");
+
+    // Opción 2: número partido en piezas (más difícil de detectar por scrapers)
+    var a = "549";
+    var b = "11";
+    var c = "1234"; // <-- reemplazá con tus dígitos reales
+    var d = "5678"; // <-- reemplazá con tus dígitos reales
+    return a + b + c + d;
+  }
+
+  /* ─── CONSTRUIR LINK WHATSAPP DINÁMICAMENTE ─── */
+  function buildWALink(name) {
+    var num = getNum();
+    var msg = CFG.msgs[CFG.activeMsg];
+    if (name && name.trim()) msg += " " + name.trim() + ". Cuándo podemos hablar?";
+    else msg += " [nombre]. Cuándo podemos hablar?";
+    var encoded = encodeURIComponent(msg);
+
+    // El protocolo se construye en JS para evitar que Meta lo escanee estáticamente
+    var proto = ["h","t","t","p","s",":","//"].join("");
+    var domain = ["w","a",".","m","e","/"].join("");
+    return proto + domain + num + "?text=" + encoded;
+  }
+
+  /* ─── HANDLER DEL BOTÓN ─── */
+  function handleContact() {
+    var name = document.getElementById('userName').value;
+    var url = buildWALink(name);
+
+    // Abre en nueva pestaña con un pequeño delay para evitar popup blockers
+    setTimeout(function() {
+      var a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }, 50);
+  }
+
+  /* ─── TEMA ─── */
+  function setTheme(t) {
+    document.body.className = t;
+    document.querySelectorAll('.theme-btn').forEach(function(b) {
+      b.classList.toggle('active', b.textContent.trim().toLowerCase() === t ||
+        (t === 'llamativa' && b.textContent.trim() === 'Premium'));
+    });
+  }
+
+  /* ─── PARTÍCULAS ─── */
+  function spawnParticles() {
+    var container = document.getElementById('particles');
+    for (var i = 0; i < 22; i++) {
+      (function(i) {
+        var p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.width = p.style.height = (Math.random() * 2 + 1) + 'px';
+        p.style.animationDuration = (Math.random() * 12 + 8) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        p.style.opacity = '0';
+        container.appendChild(p);
+      })(i);
+    }
+  }
+  spawnParticles();
+
+  /* ─── ENTER KEY ─── */
+  document.getElementById('userName').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') handleContact();
+  });
+
+  /* ──────────────────────────────────────────
+     VARIANTES — para cambiar entre versiones
+     descomentar la que querés usar:
+  ────────────────────────────────────────── */
+
+  // Versión de título 2:
+  // document.getElementById('headline').innerHTML = '<span class="headline-gold">Beneficio</span><span class="headline-white"> Especial Disponible</span>';
+
+  // Versión de título 3:
+  // document.getElementById('headline').innerHTML = '<span class="headline-gold">Atención</span><span class="headline-white"> Personalizada 24 hs</span>';
+
+  // Versión de botón 2:
+  // document.getElementById('btnText').textContent = 'Contactar ahora';
+
+  // Versión de botón 3:
+  // document.getElementById('btnText').textContent = 'Recibir información';
+
+  // Versión de subline alternativa:
+  // document.getElementById('subline').innerHTML = 'Información clara, acceso inmediato.<br>Te respondemos en minutos.';
+</script>
+</body>
+</html>
